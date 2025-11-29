@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MNGTI All Gadgets Kenya | Premium Phones & Accessories</title>
+  <meta name="description" content="Best deals on iPhone, Samsung & Android phones in Kenya. Brand new, refurbished & UK-used."/>
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js for cart -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  
+  <style>
+    .hover-float:hover { transform: translateY(-12px); }
+    .phone-img { transition: all 0.4s ease; }
+    .phone-img:hover { transform: scale(1.05) rotate(2deg); }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900 font-sans leading-relaxed">
+  <!-- Header + Cart -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight">MNGTI</h1>
+      <div x-data="{ cart: [], open: false }" class="relative">
+        <button @click="open = !open" class="relative p-2">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" 
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span x-show="cart.length > 0" class="absolute -top-1 -right-1 bg-black text-white text-xs rounded-full h-6 w-6 flex items-center justify-center" x-text="cart.length"></span>
+        </button>
+        
+        <div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-2xl border border-gray-100 p-6">
+          <h3 class="font-semibold text-lg mb-4">Your Cart (<span x-text="cart.length"></span>)</h3>
+          <template x-if="cart.length === 0">
+            <p class="text-gray-500">Cart is empty</p>
+          </template>
+          <template x-for="item in cart" :key="item.id">
+            <div class="flex justify-between items-center py-3 border-b">
+              <div>
+                <p class="font-medium" x-text="item.name"></p>
+                <p class="text-sm text-gray-600" x-text="item.price"></p>
+              </div>
+              <button @click="cart = cart.filter(i => i.id !== item.id)" class="text-red-600 text-sm">Remove</button>
+            </div>
+          </template>
+          <button class="w-full mt-4 bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition">Checkout (Fake)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="px-6 py-20 md:py-32 text-center bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-6">
+        Premium Phones<br/>Kenya's Best Prices
+      </h2>
+      <p class="text-xl md:text-2xl text-gray-600 mb-10">Brand New • Refurbished • UK-Used • 6 Months Warranty</p>
+      <a href="#iphone" class="inline-block bg-black text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-gray-800 transition">
+        Shop Now
+      </a>
+    </div>
+  </section>
+
+  <!-- iPhone Section -->
+  <section id="iphone" class="px-6 py-20">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-5xl font-bold text-center mb-16">iPhone</h2>
+      
+      <!-- Subsections -->
+      <div class="space-y-20">
+        <!-- Brand New -->
+        <div>
+          <h3 class="text-3xl font-bold mb-10">Brand New</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Phone Card -->
+            <div @click="cart.push({id:1, name:'iPhone 16 Pro Max 256GB', price:'KSh 189,999'})" class="cursor-pointer hover-float transition">
+              <div class="bg-gray-50 rounded-3xl overflow-hidden">
+                <img src="https://via.placeholder.com/600x700/000000/FFFFFF?text=iPhone+16+Pro+Max" alt="iPhone 16 Pro Max" class="w-full phone-img"/>
+              </div>
+              <div class="mt-6 text-center">
+                <h4 class="text-2xl font-semibold">iPhone 16 Pro Max</h4>
+                <p class="text-gray-600">256GB • Desert Titanium</p>
+                <p class="text-3xl font-bold mt-4">KSh 189,999</p>
+              </div>
+            </div>
+            <!-- Repeat similar cards -->
+            <div @click="cart.push({id:2, name:'iPhone 15 Pro 128GB', price:'KSh 134,999'})" class="cursor-pointer hover-float transition">...</div>
+            <div @click="cart.push({id:3, name:'iPhone 14 128GB', price:'KSh 94,999'})" class="cursor-pointer hover-float transition">...</div>
+          </div>
+        </div>
+
+        <!-- Refurbished -->
+        <div>
+          <h3 class="text-3xl font-bold mb-10">Refurbished (Like New)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div @click="cart.push({id:4, name:'iPhone 14 Pro Max Refurbished', price:'KSh 109,999'})" class="cursor-pointer hover-float transition">...</div>
+            <div @click="cart.push({id:5, name:'iPhone 13 Pro Refurbished', price:'KSh 79,999'})" class="cursor-pointer hover-float transition">...</div>
+          </div>
+        </div>
+
+        <!-- Ex-UK -->
+        <div>
+          <h3 class="text-3xl font-bold mb-10">Ex-UK (Clean)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div @click="cart.push({id:6, name:'iPhone 13 Ex-UK 128GB', price:'KSh 59,999'})" class="cursor-pointer hover-float transition">...</div>
+            <div @click="cart.push({id:7, name:'iPhone 12 Pro Ex-UK', price:'KSh 49,999'})" class="cursor-pointer hover-float transition">...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Samsung Section (same structure) -->
+  <section id="samsung" class="px-6 py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-5xl font-bold text-center mb-16">Samsung Galaxy</h2>
+      <!-- Brand New / Refurbished / Ex-UK — same layout as iPhone -->
+      <!-- I’ll give you the pattern, just duplicate -->
+    </div>
+  </section>
+
+  <!-- Other Android Brands -->
+  <section id="android" class="px-6 py-20">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-5xl font-bold text-center mb-16">Other Android</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+        <div class="text-center">
+          <img src="https://via.placeholder.com/200/4285F4/FFFFFF?text=Google" class="rounded-2xl mx-auto mb-4"/>
+          <h3 class="text-2xl font-bold">Google Pixel</h3>
+        </div>
+        <div class="text-center">
+          <img src="https://via.placeholder.com/200/FF3E00/FFFFFF?text=Xiaomi" class="rounded-2xl mx-auto mb-4"/>
+          <h3 class="text-2xl font-bold">Xiaomi / Redmi</h3>
+        </div>
+        <div class="text-center">
+          <img src="https://via.placeholder.com/200/0A9F47/FFFFFF?text=OnePlus" class="rounded-2xl mx-auto mb-4"/>
+          <h3 class="text-2xl font-bold">OnePlus</h3>
+        </div>
+        <div class="text-center">
+          <img src="https://via.placeholder.com/200/000000/FFFFFF?text=Nothing" class="rounded-2xl mx-auto mb-4"/>
+          <h3 class="text-2xl font-bold">Nothing</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-4">MNGTI All Gadgets Kenya</h2>
+      <p class="text-gray-400 text-lg">Nairobi • Mombasa • Delivery Nationwide</p>
+      <p class="mt-8 text-gray-500">© 2025 MNGTI. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
